@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BookHaven — Buy Books Online</title>
+    <meta name="description" content="Shop books online. Fast delivery and curated picks." />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="container header__inner">
+        <a class="brand" href="#">
+          <span class="brand__logo" aria-hidden="true">BH</span>
+          <span class="brand__name">BookHaven</span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a href="#shop">Shop</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header__actions">
+          <button id="openCartBtn" class="btn btn--secondary" type="button" aria-haspopup="dialog">
+            Cart <span id="cartCount" class="pill">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <h1>Buy books online—fast, easy, and curated.</h1>
+          <p>
+            Discover new reads, classics, and staff picks. Add to cart and checkout in minutes.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#shop">Browse Books</a>
+            <a class="btn btn--secondary" href="#about">Learn More</a>
+          </div>
+          <div class="hero__badges" aria-label="Highlights">
+            <span class="badge">Secure checkout (setup-ready)</span>
+            <span class="badge">LocalStorage cart</span>
+            <span class="badge">Responsive design</span>
+          </div>
+        </div>
+
+        <div class="hero__card" role="note" aria-label="Featured">
+          <h3>Today’s featured</h3>
+          <p class="muted">“The Art of Focus” — practical productivity.</p>
+          <div class="hero__cardRow">
+            <span class="price">$18.99</span>
+            <button class="btn btn--primary" type="button" data-add-featured>
+              Add to cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop -->
+    <main id="shop" class="section">
+      <div class="container">
+        <div class="section__header">
+          <h2>Shop Books</h2>
+          <p class="muted">Search by title/author, filter by category, and add to cart.</p>
+        </div>
+
+        <div class="toolbar" role="region" aria-label="Filters">
+          <label class="field">
+            <span class="field__label">Search</span>
+            <input id="searchInput" type="search" placeholder="Try “history”, “fiction”, “Kim”…" />
+          </label>
+
+          <label class="field">
+            <span class="field__label">Category</span>
+            <select id="categorySelect">
+              <option value="all">All</option>
+              <!-- Filled by JS -->
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Sort</span>
+            <select id="sortSelect">
+              <option value="featured">Featured</option>
+              <option value="priceAsc">Price: Low → High</option>
+              <option value="priceDesc">Price: High → Low</option>
+              <option value="titleAsc">Title: A → Z</option>
+            </select>
+          </label>
+
+          <button id="clearFiltersBtn" class="btn btn--secondary" type="button">
+            Clear
+          </button>
+        </div>
+
+        <section aria-label="Book list">
+          <div id="productGrid" class="grid"></div>
+          <p id="emptyState" class="empty hidden">No books found. Try a different search.</p>
+        </section>
+      </div>
+    </main>
+
+    <!-- About -->
+    <section id="about" class="section section--alt">
+      <div class="container">
+        <div class="twoCol">
+          <div>
+            <h2>About BookHaven</h2>
+            <p>
+              We’re an online bookstore focused on great reads and a smooth shopping experience.
+              This site template includes a working cart and a simple checkout flow you can connect
+              to Stripe/PayPal later.
+            </p>
+            <ul class="list">
+              <li>Curated selection and staff picks</li>
+              <li>Mobile-first responsive layout</li>
+              <li>Cart persists (localStorage)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Business details</h3>
+            <p class="muted">Update these placeholders with your real info.</p>
+            <div class="kv">
+              <div><strong>Shipping</strong><br /><span class="muted">Worldwide (configurable)</span></div>
+              <div><strong>Support</strong><br /><span class="muted">support@yourstore.com</span></div>
+              <div><strong>Hours</strong><br /><span class="muted">Mon–Fri, 9am–5pm</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section__header">
+          <h2>Contact</h2>
+          <p class="muted">Questions about an order or a book? Send a message.</p>
+        </div>
+
+        <form class="form" id="contactForm">
+          <div class="form__row">
+            <label class="field">
+              <span class="field__label">Name</span>
+              <input required name="name" type="text" placeholder="Your name" />
+            </label>
+            <label class="field">
+              <span class="field__label">Email</span>
+              <input required name="email" type="email" placeholder="you@email.com" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="field__label">Message</span>
+            <textarea required name="message" rows="4" placeholder="How can we help?"></textarea>
+          </label>
+
+          <button class="btn btn--primary" type="submit">Send Message</button>
+          <p id="contactStatus" class="muted" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p class="muted">© <span id="year"></span> BookHaven. All rights reserved.</p>
+        <div class="footer__links">
+          <a href="#shop">Shop</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Cart Drawer (Dialog) -->
+    <div id="cartOverlay" class="overlay hidden" aria-hidden="true"></div>
+
+    <aside
+      id="cartDrawer"
+      class="drawer hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Shopping cart"
+    >
+      <div class="drawer__header">
+        <h2>Your Cart</h2>
+        <button id="closeCartBtn" class="iconBtn" type="button" aria-label="Close cart">✕</button>
+      </div>
+
+      <div id="cartItems" class="drawer__body"></div>
+
+      <div class="drawer__footer">
+        <div class="totals">
+          <div class="totals__row">
+            <span class="muted">Subtotal</span>
+            <strong id="cartSubtotal">$0.00</strong>
+          </div>
+          <div class="totals__row">
+            <span class="muted">Shipping</span>
+            <strong class="muted">Calculated at checkout</strong>
+          </div>
+        </div>
+
+        <button id="checkoutBtn" class="btn btn--primary" type="button">Checkout</button>
+        <button id="clearCartBtn" class="btn btn--secondary" type="button">Clear cart</button>
+
+        <div id="checkoutPanel" class="checkout hidden" aria-label="Checkout form">
+          <h3>Checkout (demo)</h3>
+          <p class="muted">
+            This is a front-end demo. To accept payments, connect Stripe/PayPal on the backend.
+          </p>
+
+          <form id="checkoutForm" class="form form--compact">
+            <label class="field">
+              <span class="field__label">Full name</span>
+              <input required name="fullName" type="text" placeholder="Jane Reader" />
+            </label>
+            <label class="field">
+              <span class="field__label">Email</span>
+              <input required name="email" type="email" placeholder="jane@email.com" />
+            </label>
+            <label class="field">
+              <span class="field__label">Shipping address</span>
+              <input required name="address" type="text" placeholder="123 Main St, City, Country" />
+            </label>
+
+            <button class="btn btn--primary" type="submit">Place order (demo)</button>
+            <p id="checkoutStatus" class="muted" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </aside>
+
+    <script src="app.js"></script>
+  </body>
+</html>
